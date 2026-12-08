@@ -1,0 +1,14 @@
+{
+  "default": "deny",
+  "tiers": {
+    "small": ["openai/gpt-6-luna", "deepseek/deepseek-v4.1-flash"],
+    "mid": ["amazon/ergo-1.0", "openai/gpt-6.1-terra"],
+    "top": ["anthropic/claude-opus-5.5", "openai/gpt-6.2-sol"]
+  },
+  "tasks": { "classify": "small", "summarize": "mid", "reason": "top" },
+  "keys": {
+    "support-bot": { "daily_cap_usd": 0.002, "tiers": ["small", "mid"], "zdr_required": true, "pii": "redact" },
+    "analyst-agent": { "daily_cap_usd": 0.01, "tiers": ["small", "mid", "top"], "zdr_required": true, "pii": "redact" }
+  },
+  "cache": { "enabled": true }
+}
